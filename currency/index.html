@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 World Currency Directory</title>
+<meta name="description" content="Explore all world currencies with flags, codes, symbols, and detailed information.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🌍 World Currency Directory</h1>
+  <p>Explore all world currencies with flags, code, symbol, and detailed information.</p>
+
+  <!-- Search bar linked to Wikipedia -->
+  <form id="searchForm" target="_blank">
+    <input type="text" id="searchInput" class="search-bar" placeholder="Search for currency details (Press Enter)">
+  </form>
+</header>
+
+<!-- Top Ad Banner -->
+<div class="ad-banner">Top Advertisement Banner</div>
+
+<!-- Currency Grid -->
+<div class="grid" id="currencyGrid"></div>
+
+<!-- Bottom Ad Banner -->
+<div class="ad-banner">Bottom Advertisement Banner</div>
+
+<footer>© 2025 World Currency Directory</footer>
+
+<!-- Modal for Currency Details -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✖</span>
+    <h2 id="mName"></h2>
+    <p><b>Code:</b> <span id="mCode"></span></p>
+    <p><b>Symbol:</b> <span id="mSymbol"></span></p>
+    <p><b>Country:</b> <span id="mCountry"></span></p>
+    <p><b>Description:</b> <span id="mDesc"></span></p>
+    <p><b>Learn More:</b> <a id="mLink" href="#" target="_blank">Wikipedia</a></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  // Wikipedia search via Google when pressing Enter
+  const form = document.getElementById("searchForm");
+  form.addEventListener("submit", e => e.preventDefault());
+  const input = document.getElementById("searchInput");
+  input.addEventListener("keypress", e => {
+    if(e.key === "Enter"){
+      const query = encodeURIComponent(input.value + " currency site:en.wikipedia.org");
+      window.open(`https://www.google.com/search?q=${query}`, "_blank");
+    }
+  });
+</script>
+
+</body>
+</html>
